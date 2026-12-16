@@ -1,0 +1,19 @@
+<div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div>
+    <div class="d-flex align-items-center gap-2">
+      <strong>{{ libro().titulo }}</strong>
+      <span class="badge" [class.bg-success]="!libro().prestado" [class.bg-warning]="libro().prestado" [class.text-dark]="libro().prestado">
+        {{ libro().prestado ? 'Prestado' : 'Disponible' }}
+      </span>
+    </div>
+    <small class="text-muted">{{ libro().autor }} · {{ libro().paginas }} págs. · {{ libro().categoria }}</small>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-outline-primary btn-sm" (click)="togglePrestado.emit(libro())">
+      {{ libro().prestado ? 'Devolver' : 'Prestar' }}
+    </button>
+    <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/libro', libro().id]">Ver detalle</a>
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="eliminar.emit(libro())">Eliminar</button>
+  </div>
+</div>
